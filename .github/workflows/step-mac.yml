@@ -7,9 +7,9 @@ jobs:
   mac:
     runs-on: macos-26
     steps:
-      - run: brew install postgresql@18
-      - run: brew link --overwrite postgresql@18
+      - run: brew install postgresql@19
+      - run: brew link --overwrite postgresql@19
       - name: Install pgvector
         run: brew install pgvector
-      - run: brew services start postgresql@18 && sleep 1
+      - run: brew services start postgresql@19 && sleep 1
       - run: psql -d postgres -c 'CREATE EXTENSION vector'
